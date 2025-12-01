@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --color-primary: #ffffff;
+    --color-secondary: #fef1f5;
+    --color-accent: #ffc9d9;
+    --color-text-primary: #2d2d2d;
+    --color-text-secondary: #6b6b6b;
+    --color-text-light: #9a9a9a;
+    --color-border: #f5e6eb;
+    
+    /* Spacing */
+    --spacing-section: 8rem;
+    --spacing-container: 2rem;
+    --spacing-element: 1.5rem;
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(255, 201, 217, 0.1);
+    --shadow-hover: 0 8px 30px rgba(255, 201, 217, 0.15);
+    
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+    
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+ 
+  
+  body {
+    @apply bg-white text-[var(--color-text-primary)] antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lora', serif;
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  /* Premium Button Styles */
+  .btn-primary {
+    @apply px-8 py-3.5 bg-[var(--color-text-primary)] text-white rounded-full font-medium tracking-wide transition-all duration-300;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .btn-primary:hover {
+    @apply scale-105 -translate-y-0.5;
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-3.5 bg-[var(--color-secondary)] text-[var(--color-text-primary)] rounded-full font-medium tracking-wide transition-all duration-300;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .btn-secondary:hover {
+    @apply scale-105 -translate-y-0.5 bg-[var(--color-accent)];
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .btn-outline {
+    @apply px-8 py-3.5 bg-transparent text-[var(--color-text-primary)] rounded-full font-medium tracking-wide transition-all duration-300 border-2 border-[var(--color-border)];
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .btn-outline:hover {
+    @apply border-[var(--color-accent)] bg-[var(--color-secondary)] scale-105 -translate-y-0.5;
+  }
+  
+  /* Card Styles */
+  .card-premium {
+    @apply bg-white rounded-[var(--radius-lg)] p-6 transition-all duration-300;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .card-premium:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-hover);
+  }
+  
+  /* Input Styles */
+  .input-premium {
+    @apply w-full px-6 py-3.5 bg-[var(--color-secondary)] border-2 border-transparent rounded-full text-[var(--color-text-primary)] placeholder:text-[var(--color-text-light)] transition-all duration-300 outline-none;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .input-premium:focus {
+    @apply border-[var(--color-accent)] bg-white;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  /* Section Background Variants */
+  .section-white {
+    @apply bg-white;
+  }
+  
+  .section-pink {
+    @apply bg-[var(--color-secondary)];
+  }
+  
+  /* Text Styles */
+  .heading-xl {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
+    font-family: 'Lora', serif;
+  }
+  
+  .heading-lg {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+    font-family: 'Lora', serif;
+  }
+  
+  .heading-md {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
+    font-family: 'Lora', serif;
+  }
+  
+  .heading-sm {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+    font-family: 'Lora', serif;
+  }
+  
+  .body-text {
+    @apply text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  /* Hover Animation Base */
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+  
+  /* Soft Shadow Utility */
+  .shadow-premium {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-premium-hover {
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
